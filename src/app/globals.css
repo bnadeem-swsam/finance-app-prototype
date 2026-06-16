@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+ * Sarmaya Clone — design tokens.
+ * Tailwind v4: values declared in @theme become utilities
+ * (e.g. --color-brand-600 -> `bg-brand-600`, `text-brand-600`).
+ */
+@theme {
+  /* Saudi government finance palette: flag green primary + gold accent. */
+  --color-brand-50: #e9f6ef;
+  --color-brand-100: #cfe9da;
+  --color-brand-200: #a3d6b8;
+  --color-brand-300: #6bbb8c;
+  --color-brand-400: #38a268;
+  --color-brand-500: #1f8f53;
+  --color-brand-600: #0f7a43;
+  --color-brand-700: #0c6437;
+  --color-brand-800: #0a4f2c;
+  --color-brand-900: #073a20;
+
+  --color-gold-300: #ecd58a;
+  --color-gold-400: #e0bd5a;
+  --color-gold-500: #cda434;
+  --color-gold-600: #a9851f;
+
+  --color-navy-700: #0a4a2c;
+  --color-navy-800: #073820;
+  --color-navy-900: #052b18;
+
+  --color-app: #f3f7f4;
+  --color-surface: #ffffff;
+  --color-ink: #0f1f17;
+  --color-muted: #5b7065;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  --background: var(--color-app);
+  --foreground: var(--color-ink);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, unobtrusive scrollbars for the dashboard panes. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Stock ticker marquee. Content is duplicated, so a -50% shift loops seamlessly. */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-ticker {
+  animation: ticker 40s linear infinite;
+}
+.ticker-mask:hover .animate-ticker {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
